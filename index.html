@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoStartup - Tailwind CSS Template</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-900 text-gray-100">
+   <header class="bg-gray-900/80 backdrop-blur-md">
+    <nav class="flex items-center justify-between px-6 py-4">
+
+      <div>
+        <img src="assets/images/logo.png" alt="logo" class="w-10 h-10">
+      </div>
+  
+       <ul class="hidden md:flex space-x-6 text-gray-300">
+        <li><a href="#" class="hover:text-white">Home</a></li>
+        <li><a href="#" class="hover:text-white">Features</a></li>
+        <li><a href="#" class="hover:text-white">Pages</a></li>
+        <li><a href="#" class="hover:text-white">Support</a></li>
+      </ul>
+
+        <div class="hidden md:flex space-x-3">
+        <button class="bg-indigo-500 text-white px-4 py-2 rounded-lg">
+          Sign In
+        </button>
+        <button class="border border-gray-600 px-4 py-2 rounded-lg text-gray-300 hover:bg-gray-800">
+          Sign Up
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 py-16 relative overflow-hidden">
+
+    <!-- Glow Effect -->
+    <div class="absolute w-72 h-72 bg-indigo-500 opacity-20 blur-3xl rounded-full right-10 top-20"></div>
+
+    <div class="flex flex-col items-center text-center px-6 md:flex-row md:justify-between md:text-left md:px-20">
+
+      <!-- TEXT -->
+      <div class="md:w-1/2">
+
+        <span class="bg-gray-800 text-gray-300 px-4 py-1 rounded-full text-sm">
+          Tailwind Template for Startups
+        </span>
+
+        <h1 class="text-3xl md:text-5xl font-bold mt-4 text-white">
+          Digital Solutions for Your Startup
+        </h1>
+
+        <p class="text-gray-300 mt-4">
+          Handcrafted Tailwind CSS template for your next startup, business, or SaaS website.
+        </p>
+
+        <div class="mt-6 flex flex-col items-center gap-4 md:flex-row">
+          <button class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-lg shadow-lg">
+            Get Started
+          </button>
+
+          <button class="text-gray-300 hover:text-white">
+            ▶ How it Works
+          </button>
+        </div>
+
+      </div>
+
+      <!-- IMAGE (90% MOBILE RULE) -->
+      <div class="w-[90%] mt-10 md:w-1/2 relative z-10">
+        <img src="assets/images/hero.jpg" alt="hero" class="rounded-xl shadow-2xl">
+      </div>
+
+    </div>
+
+  </section>
+  
+  
+</body>
+</html>
