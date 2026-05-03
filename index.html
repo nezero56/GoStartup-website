@@ -1,82 +1,259 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GoStartup - Tailwind CSS Template</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoStartup | Creative Digital Agency</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Optional: Custom config for better defaults -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        dark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="bg-gray-900 text-gray-100">
-   <header class="bg-gray-900/80 backdrop-blur-md">
-    <nav class="flex items-center justify-between px-6 py-4">
+<body class="font-sans antialiased">
 
-      <div>
-        <img src="assets/images/logo.png" alt="logo" class="w-10 h-10">
-      </div>
-  
-       <ul class="hidden md:flex space-x-6 text-gray-300">
-        <li><a href="#" class="hover:text-white">Home</a></li>
-        <li><a href="#" class="hover:text-white">Features</a></li>
-        <li><a href="#" class="hover:text-white">Pages</a></li>
-        <li><a href="#" class="hover:text-white">Support</a></li>
-      </ul>
+    <!-- ==================== NAVIGATION (from Screenshot 31) ==================== -->
+    <nav class="bg-blue-500 shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-wrap justify-between items-center">
+            <!-- Logo -->
+            <div class="text-2xl font-bold text-white">GoStartup</div>
+            
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-6 text-gray-700">
+                <a href="#" class="hover:text-white">Home</a>
+                <a href="#" class="hover:text-white">Features</a>
+                <a href="#" class="hover:text-white">Pages</a>
+                <a href="#" class="hover:text-white">Support</a>
+            </div>
 
-        <div class="hidden md:flex space-x-3">
-        <button class="bg-indigo-500 text-white px-4 py-2 rounded-lg">
-          Sign In
-        </button>
-        <button class="border border-gray-600 px-4 py-2 rounded-lg text-gray-300 hover:bg-gray-800">
-          Sign Up
-        </button>
-      </div>
+            <!-- Auth Buttons + Search -->
+            <div class="hidden md:flex space-x-4 items-center">
+                <button class="px-4 py-2 text-white border border-white rounded-lg hover:bg-white hover:text-blue-500 transition">Sign In</button>
+                <button class="px-4 py-2 bg-white text-blue-500 rounded-lg hover:bg-blue-700 transition">Sign Up</button>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 cursor-pointer" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
 
-    </nav>
-  </header>
-
-  <!-- HERO SECTION -->
-  <section class="bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 py-16 relative overflow-hidden">
-
-    <!-- Glow Effect -->
-    <div class="absolute w-72 h-72 bg-indigo-500 opacity-20 blur-3xl rounded-full right-10 top-20"></div>
-
-    <div class="flex flex-col items-center text-center px-6 md:flex-row md:justify-between md:text-left md:px-20">
-
-      <!-- TEXT -->
-      <div class="md:w-1/2">
-
-        <span class="bg-gray-800 text-gray-300 px-4 py-1 rounded-full text-sm">
-          Tailwind Template for Startups
-        </span>
-
-        <h1 class="text-3xl md:text-5xl font-bold mt-4 text-white">
-          Digital Solutions for Your Startup
-        </h1>
-
-        <p class="text-gray-300 mt-4">
-          Handcrafted Tailwind CSS template for your next startup, business, or SaaS website.
-        </p>
-
-        <div class="mt-6 flex flex-col items-center gap-4 md:flex-row">
-          <button class="bg-indigo-500 hover:bg-indigo-600 text-white px-6 py-3 rounded-lg shadow-lg">
-            Get Started
-          </button>
-
-          <button class="text-gray-300 hover:text-white">
-            ▶ How it Works
-          </button>
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-gray-600" id="mobile-menu-btn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">...</svg>
+            </button>
         </div>
+        <!-- Mobile Menu (hidden by default) -->
+        <div class="md:hidden hidden bg-white pb-4" id="mobile-menu">
+            <div class="flex flex-col space-y-3 px-6">
+                <a href="#" class="hover:text-primary">Home</a>
+                <a href="#" class="hover:text-primary">Features</a>
+                <a href="#" class="hover:text-primary">Pages</a>
+                <a href="#" class="hover:text-primary">Support</a>
+                <div class="flex space-x-3 pt-2">
+                    <button class="px-4 py-2 text-primary border border-primary rounded-lg">Sign In</button>
+                    <button class="px-4 py-2 bg-primary text-white rounded-lg">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
 
-      </div>
+    <!-- ==================== HERO / ABOUT Section (Screenshot 30 + 31) ==================== -->
+    <section class="py-16 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+            <!-- Left Text -->
+            <div>
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">Know Details About Our Company</h1>
+                <p class="text-gray-600 mb-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros. Donec vitae tortor lacus.</p>
+                <div class="flex space-x-4 text-primary font-semibold">
+                    <span>About Us</span> <span>|</span> <span>Our Mission</span> <span>|</span> <span>Our Vision</span>
+                </div>
+                <h2 class="text-3xl font-bold mt-8">We are Creative Digital Agency Based in USA</h2>
+                <p class="text-gray-600 mt-4">Phasellus ex massa, facilisis ac vestibulum eget, ultrices quis nulla. Integer vitae magna lacus.</p>
+            </div>
+            <!-- Right Image (Hero Photo) -->
+            <div>
+                <img src="images/hero-team.jpg" alt="Team working" class="w-full h-96 object-cover rounded-xl shadow-lg">
+            </div>
+        </div>
+    </section>
 
-      <!-- IMAGE (90% MOBILE RULE) -->
-      <div class="w-[90%] mt-10 md:w-1/2 relative z-10">
-        <img src="assets/images/hero.jpg" alt="hero" class="rounded-xl shadow-2xl">
-      </div>
+    <!-- ==================== TEAM SECTION (Screenshot 32) ==================== -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-bold text-gray-800">Meet With Our Creative Dedicated Team</h2>
+            <p class="text-gray-500 mt-2 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit. In convallis tortor eros. Donec vitae tortor lacus.</p>
 
-    </div>
+            <div class="grid md:grid-cols-3 gap-8 mt-12">
+                <!-- Team Member 1 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow hover:shadow-lg transition">
+                    <img src="images/team1.jpg" alt="Olivia" class="w-40 h-40 rounded-full mx-auto object-cover border-4 border-primary">
+                    <h3 class="text-xl font-bold mt-4">Olivia Andrium</h3>
+                    <p class="text-primary">Project Manager</p>
+                </div>
+                <!-- Team Member 2 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow hover:shadow-lg transition">
+                    <img src="images/team2.jpg" alt="Jemse" class="w-40 h-40 rounded-full mx-auto object-cover border-4 border-primary">
+                    <h3 class="text-xl font-bold mt-4">Jemse Kemorun</h3>
+                    <p class="text-primary">Project Designer</p>
+                </div>
+                <!-- Team Member 3 -->
+                <div class="bg-gray-50 rounded-xl p-6 shadow hover:shadow-lg transition">
+                    <img src="images/team3.jpg" alt="Avi" class="w-40 h-40 rounded-full mx-auto object-cover border-4 border-primary">
+                    <h3 class="text-xl font-bold mt-4">Avi Pestarica</h3>
+                    <p class="text-primary">Web Designer</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  </section>
-  
-  
+    <!-- ==================== BLOG / NEWS SECTION (Screenshot 33) ==================== -->
+    <section class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center">Latest News & Articles <br> From Our Blog</h2>
+            <p class="text-center text-gray-500 mt-2 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+
+            <div class="grid md:grid-cols-3 gap-6 mt-12">
+                <!-- Blog Card 1 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow">
+                    <img src="images/blog1.jpg" alt="Online Business" class="w-full h-56 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between text-sm text-gray-500 mb-2">
+                            <span class="text-primary font-semibold">Online Business</span>
+                            <span>Musharof Chy | 25 Dec, 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Free advertising for your online business</h3>
+                    </div>
+                </div>
+                <!-- Blog Card 2 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow">
+                    <img src="images/blog2.jpg" alt="UI/UX" class="w-full h-56 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between text-sm text-gray-500 mb-2">
+                            <span class="text-primary font-semibold">Ui/Ux Design</span>
+                            <span>Musharof Chy | 19 Mar, 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold">9 simple ways to improve your design skills</h3>
+                    </div>
+                </div>
+                <!-- Blog Card 3 -->
+                <div class="bg-white rounded-xl overflow-hidden shadow">
+                    <img src="images/blog3.jpg" alt="Web Dev" class="w-full h-56 object-cover">
+                    <div class="p-5">
+                        <div class="flex justify-between text-sm text-gray-500 mb-2">
+                            <span class="text-primary font-semibold">Web Development</span>
+                            <span>Musharof Chy | 15 Feb, 2025</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Tips to quickly improve your coding speed</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT + FORM SECTION (Screenshot 34/35) ==================== -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 grid md:grid-cols-2 gap-12">
+            <!-- Left: Contact Info -->
+            <div class="bg-blue-50 p-8 rounded-xl">
+                <h3 class="text-2xl font-bold">Need Any Help? Say hello</h3>
+                <p class="text-gray-600 mt-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit Donec vitae tortor.</p>
+                <div class="mt-6 space-y-4">
+                    <div><strong>📧 Email:</strong> support@startup.com</div>
+                    <div><strong>📞 Phone:</strong> +009 8754 3433 223</div>
+                    <div><strong>📍 Office:</strong> 76/A, Green Valle, California USA.</div>
+                </div>
+            </div>
+            <!-- Right: Form -->
+            <div class="bg-white shadow-lg p-8 rounded-xl">
+                <div class="flex justify-between mb-6">
+                    <button class="px-6 py-2 bg-primary text-white rounded-lg">Sign In</button>
+                    <button class="px-6 py-2 border border-primary text-primary rounded-lg">Sign Up</button>
+                </div>
+                <form>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Your Name</label>
+                        <input type="text" class="w-full border rounded-lg p-3 mt-1" placeholder="Full Name">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Email Address</label>
+                        <input type="email" class="w-full border rounded-lg p-3 mt-1" placeholder="Email Address">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Phone (Optional)</label>
+                        <input type="tel" class="w-full border rounded-lg p-3 mt-1" placeholder="Phone Number">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Subject</label>
+                        <input type="text" class="w-full border rounded-lg p-3 mt-1" placeholder="Type Subject">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700">Message</label>
+                        <textarea rows="3" class="w-full border rounded-lg p-3 mt-1" placeholder="Type Message"></textarea>
+                    </div>
+                    <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CTA & NEWSLETTER (Screenshot 36/37) ==================== -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
+            <div class="col-span-2">
+                <h2 class="text-3xl font-bold">Looking for a collaboration? Get Started Today!</h2>
+                <p class="text-gray-300 mt-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+            </div>
+            <div>
+                <button class="bg-primary px-6 py-3 rounded-lg w-full md:w-auto font-semibold">Get Started →</button>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 grid md:grid-cols-4 gap-8 mt-16">
+            <div>
+                <h3 class="font-bold text-lg">Company</h3>
+                <ul class="mt-3 space-y-2 text-gray-300">
+                    <li>Home</li><li>Product</li><li>Careers</li><li>Pricing</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg">Support</h3>
+                <ul class="mt-3 space-y-2 text-gray-300">
+                    <li>Company</li><li>Press media</li><li>Our Blog</li><li>Contact Us</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg">Get in touch</h3>
+                <ul class="mt-3 space-y-2 text-gray-300">
+                    <li>Toll Free: (+1) 123 456 7890</li>
+                    <li>support@domain.com</li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg">Newsletter</h3>
+                <p class="text-gray-300 text-sm">Subscribe to receive future updates</p>
+                <input type="email" placeholder="Email address" class="w-full p-2 rounded mt-2 text-black">
+                <button class="bg-primary w-full mt-3 p-2 rounded">Subscribe</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Simple mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        if(btn && menu){
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+    </script>
 </body>
 </html>
